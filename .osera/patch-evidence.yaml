@@ -1,0 +1,22 @@
+# Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 6.12.7-osera-00001
+baseline: v6.12.6+patch.baseline
+fixes:
+  - cve: CVE-2025-69873
+    upstream_fix_url: https://github.com/ajv-validator/ajv/commit/b552ed66191eb338498df3196065c777e3bb71f2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-69873
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-ajv/commit/e38c598
+    basis: backport
+    artifacts:
+      - ajv
+    note: "New in this release; upstream's fix in 6.14.0. It closes the advisory: ajv has ReDoS when using `$data` option."
+tests:
+  commit: 45bd3091b5a11403e12c413b439fd25c1d512a5b
+  command: the build, npm pack --ignore-scripts, then mocha spec/**/*.spec.js in the tested tree, one JUnit test per command from its exit status
+  runtime: Node.js v22.16.0, macOS 27.2 arm64
+  report: ajv-6.12.7-osera-00001-tests.zip
+  report_sha256: b3fa24243aae6c091e08bd67ce5148d563d55267dd67ceb4de1c8e324ccd1a6d
+  result: pass
+  note: "upstream's mocha specs upstream's tests on the tested tree with the packed files laid over at the tested commit: 1 tests, 1 passed, 0 failed, 0 skipped. The CVE tests (spec/issues/cve_2025_69873.spec.js spec/options/regExp.spec.js), with this release's production lines reverted at the tested commit: 1 tests, 0 passed, 1 failed, 0 skipped; with them: 1 tests, 1 passed, 0 failed, 0 skipped. Built with npm run build (lib/dotjs from lib/dot) and scripts/bundle.js (dist/, uglify-js 3.10.4 and uri-js 4.4.0 as the verify pinned), npm pack --ignore-scripts in a directory named ajv, 84 of npmjs's 92 files for 6.12.6 are identical; the rest are dist/ajv.bundle.js, dist/ajv.min.js, dist/ajv.min.js.map, lib/ajv.d.ts, lib/compile/index.js, lib/dot/pattern.jst, lib/dotjs/pattern.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
